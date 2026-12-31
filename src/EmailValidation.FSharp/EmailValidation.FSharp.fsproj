@@ -1,0 +1,47 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFrameworks>net8.0;net10.0</TargetFrameworks>
+    <WarnOn>3390</WarnOn>
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+    <SatelliteResourceLanguages>en</SatelliteResourceLanguages>
+
+    <!-- No source-control metadata and no build-machine paths in binaries or packages. -->
+    <PathMap>$([System.IO.Path]::GetFullPath('$(MSBuildThisFileDirectory)'))=/_/</PathMap>
+    <DebugType>embedded</DebugType>
+    <EnableSourceLink>false</EnableSourceLink>
+    <EnableSourceControlManagerQueries>false</EnableSourceControlManagerQueries>
+    <IncludeSourceRevisionInInformationalVersion>false</IncludeSourceRevisionInInformationalVersion>
+
+    <!-- Package metadata. -->
+    <PackageId>EmailValidation.Sdk.FSharp</PackageId>
+    <PackageLicenseExpression>MIT</PackageLicenseExpression>
+    <Version>1.0.0</Version>
+    <Authors>email-validation.org</Authors>
+    <Company>email-validation.org</Company>
+    <Product>email-validation.org F# SDK</Product>
+    <Description>Official F# client for the email-validation.org email validation API: validate addresses, read credits, usage and status, run bulk jobs and verify webhooks.</Description>
+    <PackageProjectUrl>https://email-validation.org/docs/sdks/fsharp/</PackageProjectUrl>
+    <RepositoryUrl>https://github.com/email-validation-dev/email-validation-fsharp</RepositoryUrl>
+    <RepositoryType>git</RepositoryType>
+    <PackageReadmeFile>README.md</PackageReadmeFile>
+    <PackageTags>email;validation;email-validation;fsharp;api;sdk</PackageTags>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Compile Include="Shared.fs" />
+    <Compile Include="Vocabulary.fs" />
+    <Compile Include="Models.fs" />
+    <Compile Include="Webhooks.fs" />
+    <Compile Include="Client.fs" />
+    <None Include="../../README.md" Pack="true" PackagePath="/" />
+    <None Include="../../CHANGELOG.md" Pack="true" PackagePath="/" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- In the package this is the dependency on EmailValidation.Sdk, the C# SDK. -->
+    <PackageReference Update="FSharp.Core" Version="8.0.100" />
+    <PackageReference Include="EmailValidation.Sdk" Version="1.2.1" />
+  </ItemGroup>
+
+</Project>

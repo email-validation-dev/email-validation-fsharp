@@ -1,0 +1,4 @@
+# Build output: test/run.sh sends everything to artifacts/
+/artifacts/
+bin/
+obj/
