@@ -16,7 +16,7 @@
     <!-- Package metadata. -->
     <PackageId>EmailValidation.Sdk.FSharp</PackageId>
     <PackageLicenseExpression>MIT</PackageLicenseExpression>
-    <Version>1.0.0</Version>
+    <Version>1.0.1</Version>
     <Authors>email-validation.org</Authors>
     <Company>email-validation.org</Company>
     <Product>email-validation.org F# SDK</Product>
@@ -41,7 +41,7 @@
   <ItemGroup>
     <!-- In the package this is the dependency on EmailValidation.Sdk, the C# SDK. -->
     <PackageReference Update="FSharp.Core" Version="8.0.100" />
-    <PackageReference Include="EmailValidation.Sdk" Version="1.2.1" />
+    <PackageReference Include="EmailValidation.Sdk" Version="1.2.2" />
   </ItemGroup>
 
 </Project>

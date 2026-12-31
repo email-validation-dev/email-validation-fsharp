@@ -43,7 +43,7 @@ type UsageGroup =
 /// Sends every request as this SDK, through the transport.
 type internal NamedTransport(inner: IEmailValidationTransport) =
     static let agent =
-        $"email-validation-fsharp/1.0.0 (email-validation-dotnet/{EmailValidationClient.SdkVersion}; "
+        $"email-validation-fsharp/1.0.1 (email-validation-dotnet/{EmailValidationClient.SdkVersion}; "
         + $"{RuntimeInformation.FrameworkDescription})"
 
     interface IEmailValidationTransport with

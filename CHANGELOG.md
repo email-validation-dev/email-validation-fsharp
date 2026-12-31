@@ -4,6 +4,12 @@ All notable changes to the F# SDK (`EmailValidation.Sdk.FSharp`). The format fol
 Changelog](https://keepachangelog.com/en/1.1.0/) and the SDK uses [Semantic Versioning](https://semver.org/): a new
 vocabulary value, option or operation is a minor release; a removed or renamed public symbol is a major one.
 
+## [1.0.1] - 2026-12-31
+
+### Security
+
+- Security fixes. Please update to 1.0.1.
+
 ## [1.0.0] - 2026-12-31
 
 The first version. For .NET 8 and .NET 10, on the C# SDK `EmailValidation.Sdk`.

@@ -112,9 +112,22 @@ async {
 
 ```fsharp
 // create from a list (sent as JSON)
-let addresses = [ "accepted@sandbox.email-validation.org"; "no_mailbox@sandbox.email-validation.org" ]
-let job = client.Bulk.Create(BulkSource.Emails addresses) |> Async.RunSynchronously
-printfn $"{job.Id}"
+async {
+    let addresses = [ "accepted@sandbox.email-validation.org"; "catch_all@sandbox.email-validation.org" ]
+    let! job = client.Bulk.Create(BulkSource.Emails addresses)
+    let! finished = client.Bulk.Wait(job.Id, onProgress = fun job -> printfn $"{job.Status} {job.Processed}")
+
+    if finished.Status = JobStatus.Completed then
+        // all rows, to a file, resumable: mail only the rows whose ev_action is "send"
+        let! size = client.Bulk.Download(finished.Id, "results.csv")
+        printfn $"{size} bytes"
+    else
+        // failed, cancelled or expired; or still Ready: it could not start, e.g. insufficient_credits
+        // (buy credits, then client.Bulk.Start finished.Id)
+        let code = defaultArg finished.ErrorCode "-"
+        failwith $"job {finished.Id}: {finished.Status} ({code})"
+}
+|> Async.RunSynchronously
 ```
 
 Each block creates one job: copy one of them, not several (every create is a new job, and a job that starts uses
